@@ -103,3 +103,8 @@ private let rightHalf = Snap(side: .right, fractionIndex: 0)
     #expect(placement?.frame == left)
     #expect(placement?.snap == nil)
 }
+
+@Test func maximizeWithoutADirectionFillsTheCurrentScreen() {
+    let window = CGRect(x: 2400, y: 200, width: 864, height: 525)
+    #expect(Layout.maximize(window: window, screens: both)?.frame == right)
+}

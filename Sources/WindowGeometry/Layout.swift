@@ -55,12 +55,16 @@ public enum Layout {
         return Placement(frame: snapped(to: screen, next), snap: next)
     }
 
-    /// Fills the screen in that direction, or the current one when there is none.
-    public static func maximize(window: CGRect, screens: [CGRect], direction: Direction) -> Placement? {
+    /// Fills the screen in that direction, or the current one when there is none
+    /// or no direction is given.
+    public static func maximize(window: CGRect, screens: [CGRect], direction: Direction? = nil) -> Placement? {
         let ordered = screens.sorted { ($0.minX, $0.minY) < ($1.minX, $1.minY) }
         guard let index = screenIndex(for: window, in: ordered) else { return nil }
-        let neighbour = direction == .left ? index - 1 : index + 1
-        let target = ordered.indices.contains(neighbour) ? ordered[neighbour] : ordered[index]
+        var target = ordered[index]
+        if let direction {
+            let neighbour = direction == .left ? index - 1 : index + 1
+            if ordered.indices.contains(neighbour) { target = ordered[neighbour] }
+        }
         return Placement(frame: target, snap: nil)
     }
 

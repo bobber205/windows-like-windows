@@ -18,6 +18,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             ("⌥⌘→", kVK_RightArrow, move, { [mover] in mover.move(.right) }),
             ("⌃⌥⌘←", kVK_LeftArrow, maximize, { [mover] in mover.maximize(.left) }),
             ("⌃⌥⌘→", kVK_RightArrow, maximize, { [mover] in mover.maximize(.right) }),
+            ("⌥⌘F", kVK_ANSI_F, move, { [mover] in mover.maximize() }),
         ]
         for (label, keyCode, modifiers, handler) in bindings
         where !hotKeys.register(keyCode: keyCode, modifiers: modifiers, handler: handler) {
@@ -40,6 +41,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         menu.delegate = self
         menu.addItem(disabled("⌥⌘←   Move left, then ½ → ⅓ → ⅔"))
         menu.addItem(disabled("⌥⌘→   Move right, then ½ → ⅓ → ⅔"))
+        menu.addItem(disabled("⌥⌘F   Maximize"))
         menu.addItem(disabled("⌃⌥⌘←   Maximize on the left screen"))
         menu.addItem(disabled("⌃⌥⌘→   Maximize on the right screen"))
         if !failedHotKeys.isEmpty {

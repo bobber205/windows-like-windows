@@ -8,6 +8,7 @@ A small macOS menu-bar app that moves the focused window with keyboard shortcuts
 |---|---|
 | `⌥⌘←` | Move the window to the screen on the left. With no screen there, snap it to the left edge. |
 | `⌥⌘→` | Move the window to the screen on the right. With no screen there, snap it to the right edge. |
+| `⌥⌘F` | Maximize the window on the screen it is on. |
 | `⌃⌥⌘←` | Move the window to the screen on the left and maximize it. With no screen there, maximize it where it is. |
 | `⌃⌥⌘→` | Move the window to the screen on the right and maximize it. With no screen there, maximize it where it is. |
 
@@ -42,7 +43,7 @@ Moves are logged: `log stream --info --predicate 'subsystem == "local.alexwait.W
 
 ## Limits
 
-- The shortcuts are taken system-wide, so browsers no longer see `⌥⌘←` and `⌥⌘→` as previous/next tab.
+- The shortcuts are taken system-wide, so browsers no longer see `⌥⌘←` and `⌥⌘→` as previous/next tab, and apps no longer see `⌥⌘F`.
 - Full-screen windows are left alone.
 - A window that refuses the requested size (a minimum width, a terminal's cell grid) lands as
   close as the app allows.
