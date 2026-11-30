@@ -90,3 +90,16 @@ private let rightHalf = Snap(side: .right, fractionIndex: 0)
     let window = CGRect(x: 0, y: 0, width: 400, height: 300)
     #expect(Layout.place(window: window, screens: [], direction: .left) == nil)
 }
+
+@Test func maximizeFillsTheScreenInThatDirection() {
+    let window = CGRect(x: 300, y: 200, width: 900, height: 600)
+    #expect(Layout.maximize(window: window, screens: both, direction: .right)?.frame == right)
+    #expect(Layout.maximize(window: Layout.snapped(to: right, rightHalf), screens: both, direction: .left)?.frame == left)
+}
+
+@Test func maximizeFillsTheCurrentScreenWhenThereIsNoneInThatDirection() {
+    let window = CGRect(x: 300, y: 200, width: 900, height: 600)
+    let placement = Layout.maximize(window: window, screens: both, direction: .left)
+    #expect(placement?.frame == left)
+    #expect(placement?.snap == nil)
+}

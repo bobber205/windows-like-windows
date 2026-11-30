@@ -1,6 +1,6 @@
 # windows-like-windows
 
-A small macOS menu-bar app that moves the focused window with two shortcuts.
+A small macOS menu-bar app that moves the focused window with keyboard shortcuts.
 
 ![Menu bar icon](docs/menu-bar-icon.png)
 
@@ -8,8 +8,10 @@ A small macOS menu-bar app that moves the focused window with two shortcuts.
 |---|---|
 | `⌥⌘←` | Move the window to the screen on the left. With no screen there, snap it to the left edge. |
 | `⌥⌘→` | Move the window to the screen on the right. With no screen there, snap it to the right edge. |
+| `⌃⌥⌘←` | Move the window to the screen on the left and maximize it. With no screen there, maximize it where it is. |
+| `⌃⌥⌘→` | Move the window to the screen on the right and maximize it. With no screen there, maximize it where it is. |
 
-Pressing the same shortcut again at the edge cycles the width: ½ → ⅓ → ⅔ → ½. A snapped
+Pressing `⌥⌘←` or `⌥⌘→` again at the edge cycles the width: ½ → ⅓ → ⅔ → ½. A snapped
 window keeps its snap when it moves to another screen.
 
 ## Install
@@ -40,7 +42,7 @@ Moves are logged: `log stream --info --predicate 'subsystem == "local.alexwait.W
 
 ## Limits
 
-- `⌥⌘←` and `⌥⌘→` are taken system-wide, so browsers no longer see them as previous/next tab.
+- The shortcuts are taken system-wide, so browsers no longer see `⌥⌘←` and `⌥⌘→` as previous/next tab.
 - Full-screen windows are left alone.
 - A window that refuses the requested size (a minimum width, a terminal's cell grid) lands as
   close as the app allows.

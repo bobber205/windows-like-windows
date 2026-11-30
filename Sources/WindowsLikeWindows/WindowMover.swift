@@ -18,6 +18,18 @@ final class WindowMover {
     private var lastMove: (frame: CGRect, snap: Snap)?
 
     func move(_ direction: Direction) {
+        act(direction) { frame, screens, remembered in
+            Layout.place(window: frame, screens: screens, direction: direction, lastSnap: remembered)
+        }
+    }
+
+    func maximize(_ direction: Direction) {
+        act(direction) { frame, screens, _ in
+            Layout.maximize(window: frame, screens: screens, direction: direction)
+        }
+    }
+
+    private func act(_ direction: Direction, _ plan: (CGRect, [CGRect], Snap?) -> Placement?) {
         guard AccessibilityAccess.isGranted else {
             AccessibilityAccess.prompt()
             return
@@ -31,12 +43,7 @@ final class WindowMover {
         }
 
         let remembered = lastMove.flatMap { isSame($0.frame, frame) ? $0.snap : nil }
-        guard let placement = Layout.place(
-            window: frame,
-            screens: visibleScreenFrames(),
-            direction: direction,
-            lastSnap: remembered
-        ) else { return }
+        guard let placement = plan(frame, visibleScreenFrames(), remembered) else { return }
 
         let landed = apply(placement.frame, to: window)
         log.info("\(String(describing: direction), privacy: .public): \(frame.debugDescription, privacy: .public) -> asked \(placement.frame.debugDescription, privacy: .public), landed \(landed.debugDescription, privacy: .public)")

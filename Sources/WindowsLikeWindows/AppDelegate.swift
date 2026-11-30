@@ -11,12 +11,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private var failedHotKeys: [String] = []
 
     func applicationDidFinishLaunching(_ notification: Notification) {
-        let modifiers = cmdKey | optionKey
-        if !hotKeys.register(keyCode: kVK_LeftArrow, modifiers: modifiers, handler: { [mover] in mover.move(.left) }) {
-            failedHotKeys.append("⌥⌘←")
-        }
-        if !hotKeys.register(keyCode: kVK_RightArrow, modifiers: modifiers, handler: { [mover] in mover.move(.right) }) {
-            failedHotKeys.append("⌥⌘→")
+        let move = cmdKey | optionKey
+        let maximize = cmdKey | optionKey | controlKey
+        let bindings: [(String, Int, Int, () -> Void)] = [
+            ("⌥⌘←", kVK_LeftArrow, move, { [mover] in mover.move(.left) }),
+            ("⌥⌘→", kVK_RightArrow, move, { [mover] in mover.move(.right) }),
+            ("⌃⌥⌘←", kVK_LeftArrow, maximize, { [mover] in mover.maximize(.left) }),
+            ("⌃⌥⌘→", kVK_RightArrow, maximize, { [mover] in mover.maximize(.right) }),
+        ]
+        for (label, keyCode, modifiers, handler) in bindings
+        where !hotKeys.register(keyCode: keyCode, modifiers: modifiers, handler: handler) {
+            failedHotKeys.append(label)
         }
 
         installStatusItem()
@@ -35,8 +40,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         menu.delegate = self
         menu.addItem(disabled("⌥⌘←   Move left, then ½ → ⅓ → ⅔"))
         menu.addItem(disabled("⌥⌘→   Move right, then ½ → ⅓ → ⅔"))
+        menu.addItem(disabled("⌃⌥⌘←   Maximize on the left screen"))
+        menu.addItem(disabled("⌃⌥⌘→   Maximize on the right screen"))
         if !failedHotKeys.isEmpty {
-            menu.addItem(disabled("Could not register \(failedHotKeys.joined(separator: " and "))"))
+            menu.addItem(disabled("Could not register \(failedHotKeys.joined(separator: ", "))"))
         }
         menu.addItem(.separator())
         accessibilityItem.target = self
